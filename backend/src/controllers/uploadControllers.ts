@@ -9,7 +9,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { AuthRequest, ApiResponse, ParsedTransaction } from '../types';
 import { parseCSV } from '../utils/parseCSV';
 import { parsePDF } from '../utils/parsePDF';
-import mlClient from '../services/mlClient';
+import geminiClient from '../services/geminiClient';
 import prisma from '../prismaClient';
 import logger from '../utils/logger';
 
@@ -77,12 +77,9 @@ export async function uploadFile(
 
       logger.info(`Parsed ${transactions.length} transactions from file for upload ${uploadId}`);
 
-      // Step 2: Get ML predictions for categories
-      const predictions = await mlClient.predictCategories(transactions);
-
-      if (predictions.predictions.length !== transactions.length) {
-        throw new Error('ML prediction count mismatch');
-      }
+      // Step 2: Get Gemini predictions for categories
+      logger.info(`Categorizing ${transactions.length} transactions with Gemini...`);
+      const categorized = await geminiClient.categorizeTransactions(transactions);
 
       // Step 3: Store transactions in database, linking them with the generated uploadId
       const transactionRecords = await prisma.transaction.createMany({
@@ -92,9 +89,9 @@ export async function uploadFile(
           date: txn.date,
           description: txn.description,
           amount: txn.amount,
-          type: txn.type,
-          category: predictions.predictions[index].category,
-          predictionConfidence: predictions.predictions[index].confidence,
+          type: categorized[index].type || txn.type,
+          category: categorized[index].category,
+          predictionConfidence: categorized[index].confidence,
         })),
       });
 

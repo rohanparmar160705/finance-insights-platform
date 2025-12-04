@@ -16,7 +16,7 @@ Thumbs.db
 
 
 # Node and Python lockfiles (kept only one canonical version)
-package-lock.json
+# package-lock.json
 Pipfile.lock
 
 # Build and cache directories
@@ -37,24 +37,15 @@ backend/uploads/
 backend/prisma/*.db
 backend/prisma/migrations/
 
-backend/package-lock.json
+# backend/package-lock.json
 
 # ===================================================
 # FRONTEND (React + Vite + Tailwind)
 # ===================================================
 frontend/node_modules/
 frontend/dist/
-frontend/package-lock.json
+# frontend/package-lock.json
 
-# ===================================================
-# ML SERVICE (Python + FastAPI)
-# ===================================================
-ml-service/__pycache__/
-ml-service/venv/
-ml-service/*.joblib
-ml-service/*.pkl
-ml-service/*.csv
-ml-service/*.log
 
 # ===================================================
 # DOCKER / JENKINS
@@ -91,3 +82,8 @@ site/
 # ===================================================
 # END OF FILE
 # ===================================================
+
+backend/.env
+frontend/.env
+
+

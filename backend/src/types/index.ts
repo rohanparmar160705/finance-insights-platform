@@ -19,49 +19,6 @@ export interface ParsedTransaction {
   description: string;
   amount: number;
   type: 'DEBIT' | 'CREDIT';
-}
-
-// ML Service prediction request
-export interface MLPredictionRequest {
-  transactions: {
-    description: string;
-    amount: number;
-    date: string;
-    type: string;
-  }[];
-}
-
-// ML Service prediction response
-export interface MLPredictionResponse {
-  predictions: {
-    category: string;
-    confidence: number;
-  }[];
-}
-
-// Anomaly detection request
-export interface AnomalyDetectionRequest {
-  transactions: {
-    amount: number;
-    category: string;
-    date: string;
-  }[];
-}
-
-// Anomaly detection response
-export interface AnomalyDetectionResponse {
-  anomalies: {
-    index: number;
-    score: number;
-    reason: string;
-  }[];
-}
-
-// API Response wrapper
-export interface ApiResponse<T = any> {
-  success: boolean;
-  data?: T;
-  message?: string;
   error?: string;
 }
 
@@ -105,4 +62,12 @@ export interface InsightsData {
 export interface JWTPayload {
   userId: string;
   email: string;
+}
+
+export interface ApiResponse<T = any> {
+  success: boolean;
+  data?: T;
+  error?: string;
+  message?: string;
+  uploadId?: string;
 }

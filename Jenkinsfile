@@ -42,20 +42,14 @@ pipeline {
       }
     }
 
-    stage('ML Service: Python Setup & Test') {
-      steps {
-        dir('ml-service') {
-          sh 'python3 -m venv venv && . venv/bin/activate && pip install --upgrade pip setuptools wheel && pip install -r requirements.txt && python -m pytest -q || true'
-        }
-      }
-    }
+
 
     stage('Docker Build') {
       steps {
         script {
           sh "docker build -t ${BACKEND_IMAGE}:latest backend"
           sh "docker build -t ${FRONTEND_IMAGE}:latest frontend"
-          sh "docker build -t ${MLSVC_IMAGE}:latest ml-service"
+
         }
       }
     }
